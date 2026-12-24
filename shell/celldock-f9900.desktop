@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=CellDock
+Comment=Messages, calls and mobile data
+Exec=/usr/local/lib/celldock-f9900/window.py
+Icon=phone-symbolic
+Categories=Network;Telephony;
+X-Purism-FormFactor=Workstation;Mobile;
