@@ -60,6 +60,10 @@ function fit() {
 }
 window.addEventListener('resize', fit)
 fit()
+// Two fingers would only zoom the page out of shape.
+for (const kind of ['touchstart', 'touchmove']) {
+  document.addEventListener(kind, (e) => { if (e.touches.length > 1) e.preventDefault() }, { passive: false })
+}
 
 // Drawing: a region is drawn again only when it differs, and what was
 // selected in it stays so.

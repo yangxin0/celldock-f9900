@@ -49,6 +49,10 @@ class App(Gtk.Application):
         keys = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
         keys.connect("key-pressed", self.key)
         self.window.add_controller(keys)
+        # The page fits the screen; two fingers would only zoom it out of shape.
+        pinch = Gtk.GestureZoom(propagation_phase=Gtk.PropagationPhase.CAPTURE)
+        pinch.connect("begin", lambda g, _: g.set_state(Gtk.EventSequenceState.CLAIMED))
+        self.window.add_controller(pinch)
         self.scheme = Gio.Settings.new("org.gnome.desktop.interface")
         self.scheme.connect("changed::color-scheme", lambda *_: self.theme())
         # The app makes a new token each time it starts.
