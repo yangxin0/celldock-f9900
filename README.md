@@ -52,3 +52,8 @@ Everything is kept in `/var/lib/celldock-f9900`, readable by root only. A GPT
 call's sound and words go to OpenAI while it lasts, and its transcript for the
 summary; OpenAI is asked not to store them. Calls you answer yourself are not
 recorded.
+
+## Licence
+
+MIT, see `LICENSE`. The Inter font in `web` has its own, in
+`web/inter.LICENSE.txt`.
